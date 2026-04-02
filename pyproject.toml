@@ -1,0 +1,30 @@
+[project]
+name = "route-risk-scoring"
+version = "0.1.0"
+description = "Composite risk scoring framework for YYZ airline routes combining safety, operational, and route characteristic dimensions"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "plotly>=5.22",
+    "shap>=0.45",
+    "xgboost>=2.0",
+    "jupyter>=1.0",
+    "nbformat>=5.10",
+    "kaleido>=0.2",
+    "ipykernel>=6.29",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+]
+
+[project.scripts]
+run-pipeline = "src.pipeline:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
